@@ -1,0 +1,26 @@
+bundle:
+  name: sqlkb_silver_epic_clarity
+
+workspace:
+  profile: e2-demo-field-eng
+
+resources:
+  apps:
+    sqlkb_epic_clarity:
+      name: "sqlkb-silver-epic-clarity"
+      source_code_path: .
+      description: "SQL Knowledge Base for Epic Clarity Silver Layer - search, browse, and discover SQL patterns for Epic Clarity reporting tables"
+      permissions:
+        - level: CAN_USE
+          group_name: users
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+  prod:
+    mode: production
+    permissions:
+      - user_name: ankur.nayyar@databricks.com
+        level: CAN_MANAGE
